@@ -6,6 +6,17 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server for the **Ets
 
 MIT licensed.
 
+## Who it helps
+
+- **Etsy sellers who use an AI assistant** (Claude, or any MCP client) and want it to read their own shop: listings, orders, stats, shipping profiles, without copying and pasting from Shop Manager.
+- **Developers building tools for Etsy shops**, who want every v3 operation reachable and the scopes each one needs spelled out.
+
+It runs against a real shop ([With Nate](https://withnateuk.etsy.com)) for listing checks and edits.
+
+## Want it set up for your shop?
+
+If you would rather not deal with Etsy app keys and OAuth yourself, I can set it up for you and hand it over, in your name. Get in touch through [nasdigital.co.uk](https://nasdigital.co.uk).
+
 ## Install
 
 ```bash
