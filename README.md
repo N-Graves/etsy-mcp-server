@@ -23,6 +23,36 @@ If you would rather not deal with Etsy app keys and OAuth yourself, I can set it
 npm install -g @nasdigitaluk/etsy-mcp
 ```
 
+## Use it with Claude
+
+Needs Node.js 20 or newer. The server talks over stdio, so any MCP client can run it. Credentials are explained under Configuration / Authentication below; the values here are placeholders.
+
+**Claude Code:**
+
+```bash
+claude mcp add etsy-mcp -e ETSY_KEYSTRING=your-keystring -e ETSY_SHARED_SECRET=your-shared-secret -e ETSY_CREDENTIALS_FILE=/home/you/.etsy-mcp-credentials -- npx -y @nasdigitaluk/etsy-mcp
+```
+
+**Claude Desktop** (`claude_desktop_config.json`), or any client that takes the same shape:
+
+```json
+{
+  "mcpServers": {
+    "etsy-mcp": {
+      "command": "npx",
+      "args": ["-y", "@nasdigitaluk/etsy-mcp"],
+      "env": {
+        "ETSY_KEYSTRING": "your-keystring",
+        "ETSY_SHARED_SECRET": "your-shared-secret",
+        "ETSY_CREDENTIALS_FILE": "/home/you/.etsy-mcp-credentials"
+      }
+    }
+  }
+}
+```
+
+Restart the client, then ask it to list the tools from `etsy-mcp`. Set `MCP_READ_ONLY=1` while you are trying it out, so nothing can be changed.
+
 ## Authentication
 
 Two modes. Pick one.
@@ -123,6 +153,26 @@ npm run generate && npm test
 
 The coverage test fails if Etsy publishes an operation the catalogue does not carry, so a stale catalogue is loud rather than silent.
 
+## Build from source
+
+```bash
+git clone https://github.com/N-Graves/etsy-mcp-server.git
+cd etsy-mcp-server
+npm ci
+npm run build
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run generate` | Regenerate the operation catalogue from the vendored API spec |
+| `npm run start` | Run the built server on stdio |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run prepublishOnly` | Runs automatically before `npm publish` |
+
 ## Testing
 
 ```bash
@@ -133,6 +183,10 @@ SMOKE_ENV='{"ETSY_KEYSTRING":"x"}' npm run smoke   # real MCP over stdio
 ## Built on
 
 [`@nasdigitaluk/mcp-server-core`](https://github.com/N-Graves/mcp-server-core).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
