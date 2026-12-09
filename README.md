@@ -1,5 +1,7 @@
 # etsy-mcp-server
 
+[![CI](https://github.com/N-Graves/etsy-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/etsy-mcp-server/actions/workflows/ci.yml)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the **Etsy Open API v3**.
 
 **All 105 published operations are reachable.** Nothing is excluded, because there is nothing to exclude — Etsy's v3 API is entirely seller-facing, with no admin tier and no endpoint an ordinary app is structurally barred from. What varies is the **OAuth scopes**, and that is what this server surfaces.
